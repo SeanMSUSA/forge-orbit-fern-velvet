@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: "Playfair Display";
+    src: url("fonts/PlayfairDisplay.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Liberation Sans";
+    src: url("file:///usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf") format("truetype");
+    font-weight: 400;
+  }
+  html, body { margin: 0; padding: 0; width: 1200px; height: 264px; overflow: hidden; background: #140e0c; }
+  .card {
+    position: relative;
+    width: 1200px;
+    height: 264px;
+    background:
+      radial-gradient(ellipse 78% 160% at 30% 40%, #221714 0%, #140e0c 58%, #0c0908 100%);
+    overflow: hidden;
+  }
+  svg.scene { position: absolute; inset: 0; width: 1200px; height: 264px; }
+  .lockup {
+    position: absolute;
+    left: 64px;
+    top: 36px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  h1 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    font-family: "Playfair Display", "Liberation Serif", serif;
+    font-weight: 640;
+    font-variation-settings: "wght" 640;
+    font-size: 76px;
+    line-height: 0.86;
+    color: #f7f1ea;
+    white-space: nowrap;
+  }
+  h1 span { letter-spacing: 0.035em; }
+  h1 .star {
+    width: 40px;
+    height: 40px;
+    margin: 0 1px 6px;
+    flex: 0 0 auto;
+    display: block;
+  }
+  .tag {
+    margin: 12px 0 0;
+    font-family: "Liberation Sans", sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.42em;
+    color: #f7f1ea;
+    text-indent: 0.42em;
+  }
+  .grain {
+    position: absolute; inset: 0; width: 1200px; height: 264px;
+    pointer-events: none; opacity: 0.18; mix-blend-mode: overlay; z-index: 3;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <svg class="scene" viewBox="0 0 1200 264" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#a89488" stroke="#a89488" stroke-linecap="round">
+        <g transform="translate(688,2) scale(0.42)">
+          <ellipse cx="110" cy="74" rx="22" ry="28"/>
+          <ellipse cx="110" cy="48" rx="11" ry="9"/>
+          <rect x="100" y="98" width="20" height="40" rx="8" stroke="none"/>
+          <path stroke="none" d="M86 150
+            C80 168 78 186 82 198
+            L74 188
+            C66 176 62 164 70 152
+            L92 140
+            L128 140
+            L152 152
+            C160 164 156 178 148 188
+            L140 198
+            C146 184 144 166 136 150
+            L140 620
+            L82 620 Z"/>
+          <rect x="46" y="168" width="18" height="168" rx="9" stroke="none" transform="rotate(7 55 168)"/>
+          <rect x="156" y="168" width="18" height="168" rx="9" stroke="none" transform="rotate(-7 165 168)"/>
+        </g>
+        <g transform="translate(878,16) scale(0.39)">
+          <ellipse cx="140" cy="66" rx="30" ry="36"/>
+          <rect x="128" y="94" width="24" height="58" rx="9" stroke="none"/>
+          <path stroke="none" d="M104 146
+            C98 190 96 230 100 268
+            C92 320 70 400 48 500
+            C36 560 24 600 16 630
+            L264 630
+            C252 600 236 560 224 500
+            C200 400 180 320 176 268
+            C182 230 180 190 174 146 Z"/>
+          <rect x="62" y="158" width="20" height="156" rx="10" stroke="none" transform="rotate(6 72 158)"/>
+          <rect x="198" y="158" width="20" height="156" rx="10" stroke="none" transform="rotate(-6 208 158)"/>
+        </g>
+      </g>
+    </svg>
+    <div class="lockup">
+      <h1><span>LOVEF</span><svg class="star" viewBox="0 0 32 32" aria-hidden="true">
+        <g fill="#ff4b5c">
+          <rect x="14.15" y="3.2" width="3.7" height="25.6" rx="1.15"/>
+          <rect x="3.2" y="14.15" width="25.6" height="3.7" rx="1.15"/>
+          <rect x="6.6" y="14.15" width="18.8" height="3.7" rx="1.15" transform="rotate(45 16 16)"/>
+          <rect x="6.6" y="14.15" width="18.8" height="3.7" rx="1.15" transform="rotate(-45 16 16)"/>
+        </g>
+      </svg><span>CK</span></h1>
+      <p class="tag">TWO PLAYERS</p>
+    </div>
+    <svg class="grain" xmlns="http://www.w3.org/2000/svg">
+      <filter id="n">
+        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" stitchTiles="stitch"/>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#n)"/>
+    </svg>
+  </div>
+</body>
+</html>
